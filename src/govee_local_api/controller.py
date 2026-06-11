@@ -405,7 +405,7 @@ class GoveeController(asyncio.DatagramProtocol):
             )
 
     async def _handle_status_update_response(self, message: DevStatusResponse, addr):
-        self._logger.debug("Status update received from {}: {}", addr, message)
+        self._logger.debug("Status update received from %s: %s", addr, message)
         ip = addr[0]
         if device := self.get_device_by_ip(ip):
             device.update(message)
